@@ -1,0 +1,266 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Half Adder Simulator</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    font-family: Arial, sans-serif;
+    background: radial-gradient(circle at top left, #302064, #100c25 55%, #090719);
+    color: white;
+}
+
+.container {
+    width: 100%;
+    max-width: 1100px;
+    padding: 45px;
+    border: 2px solid #49309b;
+    border-radius: 22px;
+    background: rgba(15, 11, 37, 0.85);
+    box-shadow: 0 0 35px rgba(112, 61, 220, 0.15);
+}
+
+header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.logo {
+    font-size: 65px;
+    color: #a77aff;
+    margin-bottom: 10px;
+}
+
+h1 {
+    font-size: 42px;
+    letter-spacing: 4px;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    color: #a77aff;
+    letter-spacing: 5px;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.line {
+    width: 90px;
+    height: 5px;
+    background: #8750ef;
+    margin: 25px auto 0;
+    border-radius: 10px;
+}
+
+.inputs, .outputs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    margin-bottom: 25px;
+}
+
+.input-box {
+    padding: 25px;
+    border: 2px solid #49309b;
+    border-radius: 17px;
+    background: #21183b;
+}
+
+.input-box label {
+    display: block;
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+select {
+    width: 100%;
+    padding: 17px;
+    border-radius: 12px;
+    border: 2px solid #59449b;
+    background: #17112f;
+    color: white;
+    font-size: 22px;
+    outline: none;
+    cursor: pointer;
+}
+
+.output-box {
+    padding: 25px;
+    text-align: center;
+    border-radius: 17px;
+    background: #201536;
+}
+
+.output-box h2 {
+    font-size: 23px;
+    margin-bottom: 18px;
+}
+
+.output-box p {
+    font-size: 65px;
+    font-weight: bold;
+}
+
+.sum {
+    border: 2px solid #9349ed;
+    color: #bd85ff;
+}
+
+.carry {
+    border: 2px solid #c9a45a;
+    color: #ffdc88;
+}
+
+.reset {
+    display: block;
+    width: 60%;
+    margin: 30px auto;
+    padding: 20px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(90deg, #7442d9, #8750e9);
+    color: white;
+    font-size: 19px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.reset:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 20px #7442d9;
+}
+
+footer {
+    text-align: center;
+    color: #a78ae9;
+    letter-spacing: 3px;
+    font-weight: bold;
+    margin-top: 35px;
+    font-size: 15px;
+}
+
+@media (max-width: 650px) {
+    .container {
+        padding: 25px 18px;
+    }
+
+    h1 {
+        font-size: 29px;
+    }
+
+    .subtitle {
+        font-size: 12px;
+        letter-spacing: 3px;
+    }
+
+    .inputs, .outputs {
+        grid-template-columns: 1fr;
+    }
+
+    .reset {
+        width: 100%;
+    }
+
+    footer {
+        font-size: 11px;
+        line-height: 1.8;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+        <div class="logo">⊕</div>
+        <h1>HALF ADDER</h1>
+        <p class="subtitle">BINARY ADDITION SIMULATOR</p>
+        <div class="line"></div>
+    </header>
+
+    <div class="inputs">
+
+        <div class="input-box">
+            <label for="inputA">INPUT A</label>
+            <select id="inputA" onchange="calculate()">
+                <option value="0">0</option>
+                <option value="1">1</option>
+            </select>
+        </div>
+
+        <div class="input-box">
+            <label for="inputB">INPUT B</label>
+            <select id="inputB" onchange="calculate()">
+                <option value="0">0</option>
+                <option value="1">1</option>
+            </select>
+        </div>
+
+    </div>
+
+    <div class="outputs">
+
+        <div class="output-box sum">
+            <h2>SUM</h2>
+            <p id="sum">0</p>
+        </div>
+
+        <div class="output-box carry">
+            <h2>CARRY</h2>
+            <p id="carry">0</p>
+        </div>
+
+    </div>
+
+    <button class="reset" onclick="resetInputs()">
+        ↻ &nbsp; RESET INPUTS
+    </button>
+
+    <footer>
+        SUM = A XOR B &nbsp; • &nbsp; CARRY = A AND B
+    </footer>
+
+</div>
+
+<script>
+function calculate() {
+
+    let A = Number(document.getElementById("inputA").value);
+    let B = Number(document.getElementById("inputB").value);
+
+    let sum = A ^ B;
+    let carry = A & B;
+
+    document.getElementById("sum").innerText = sum;
+    document.getElementById("carry").innerText = carry;
+}
+
+function resetInputs() {
+
+    document.getElementById("inputA").value = "0";
+    document.getElementById("inputB").value = "0";
+
+    calculate();
+}
+</script>
+
+</body>
+</html>
